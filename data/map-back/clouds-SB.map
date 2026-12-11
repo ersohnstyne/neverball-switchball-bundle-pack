@@ -1,5 +1,6 @@
 {
-  "classname" "worldspawn"
+"classname" "worldspawn"
+"grad" "back/clouds-SB.png"
 }
 
 // ************************** Start Stars *******************************
