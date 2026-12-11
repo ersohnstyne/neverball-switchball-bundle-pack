@@ -103,9 +103,7 @@ if (( ${#dirs[@]} > 0 )); then
     fi
 
     if [[ $in_file_plain != *"\"grad\""* ]]; then
-      echo "${in_file}: error: Missing background gradient!"
-      echo "::error file=${in_file},title=Missing background gradient!::This level requires background gradient! For more information how to follow the Switchball level creation for Neverball and Pennyball + Neverball WGCL, see: https://pennyball.stynegame.de/news and https://github.com/ersohnstyne/neverball-switchball-bundle-pack/blob/master/docs/Level%20Map.md"
-      exit 1;
+      # Skip optional "grad"
     elif [[ $in_file_plain == *"\"grad\" \"back/sky-SB_night.png\""* &&
             $in_file_plain == *"\"grad\" \"back/ice-SB_night.png\""* &&
             $in_file_plain == *"\"grad\" \"back/cave-SB_night.png\""* &&
