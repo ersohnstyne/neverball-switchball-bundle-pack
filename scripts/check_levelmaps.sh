@@ -1,3 +1,5 @@
+#!/usr/bin/sh
+
 dir_pattern=(./data/map-sb*/)
 shopt -s nullglob
 dirs=($dir_pattern)
@@ -9,6 +11,7 @@ if (( ${#dirs[@]} > 0 )); then
     in_file_song="";
     in_file_back="";
     in_file_grad="";
+    in_file_grad_skip=0
 
     if [[ $in_file_plain == *"\"bonus\""* && $in_file_plain != *"\"bonus\" \"0\""* ]]; then
       echo "${in_file}: error: Bonus level detected! Switchball does not offer bonus levels!"
@@ -104,6 +107,7 @@ if (( ${#dirs[@]} > 0 )); then
 
     if [[ $in_file_plain != *"\"grad\""* ]]; then
       # Skip optional "grad"
+      in_file_grad_skip=1
     elif [[ $in_file_plain == *"\"grad\" \"back/sky-SB_night.png\""* &&
             $in_file_plain == *"\"grad\" \"back/ice-SB_night.png\""* &&
             $in_file_plain == *"\"grad\" \"back/cave-SB_night.png\""* &&
@@ -140,7 +144,7 @@ if (( ${#dirs[@]} > 0 )); then
         exit 1;
       fi
       if [[ $in_file_grad != *"back/sky-SB.png"* &&
-            $in_file_grad != *"back/sky-SB_night.png"*]]; then
+            $in_file_grad != *"back/sky-SB_night.png"* && in_file_grad_skip -eq 0 ]]; then
         echo "${in_file}: error: Mismatch background gradient from sky world music!"
         echo "::error file=${in_file},title=Mismatch background gradient!::Mismatch background gradient from sky world music! For more information how to follow the Switchball level creation for Neverball and Pennyball + Neverball WGCL, see: https://pennyball.stynegame.de/news and https://github.com/ersohnstyne/neverball-switchball-bundle-pack/blob/master/docs/Level%20Map.md"
         exit 1;
@@ -158,7 +162,7 @@ if (( ${#dirs[@]} > 0 )); then
         exit 1;
       fi
       if [[ $in_file_grad != *"back/ice-SB.png"* &&
-            $in_file_grad != *"back/ice-SB_night.png"* ]]; then
+            $in_file_grad != *"back/ice-SB_night.png"* && in_file_grad_skip -eq 0 ]]; then
         echo "${in_file}: error: Mismatch background gradient from ice world music!"
         echo "::error file=${in_file},title=Mismatch background gradient!::Mismatch background gradient from ice world music! For more information how to follow the Switchball level creation for Neverball and Pennyball + Neverball WGCL, see: https://pennyball.stynegame.de/news and https://github.com/ersohnstyne/neverball-switchball-bundle-pack/blob/master/docs/Level%20Map.md"
         exit 1;
@@ -176,7 +180,7 @@ if (( ${#dirs[@]} > 0 )); then
         exit 1;
       fi
       if [[ $in_file_grad != *"back/cave-SB.png"* &&
-            $in_file_grad != *"back/cave-SB_night.png"* ]]; then
+            $in_file_grad != *"back/cave-SB_night.png"* && in_file_grad_skip -eq 0 ]]; then
         echo "${in_file}: error: Mismatch background gradient from cave world music!"
         echo "::error file=${in_file},title=Mismatch background gradient!::Mismatch background gradient from cave world music! For more information how to follow the Switchball level creation for Neverball and Pennyball + Neverball WGCL, see: https://pennyball.stynegame.de/news and https://github.com/ersohnstyne/neverball-switchball-bundle-pack/blob/master/docs/Level%20Map.md"
         exit 1;
@@ -194,7 +198,7 @@ if (( ${#dirs[@]} > 0 )); then
         exit 1;
       fi
       if [[ $in_file_grad != *"back/clouds-SB.png"* &&
-            $in_file_grad != *"back/clouds-SB_night.png"* ]]; then
+            $in_file_grad != *"back/clouds-SB_night.png"* && in_file_grad_skip -eq 0 ]]; then
         echo "${in_file}: error: Mismatch background gradient from cloud world music!"
         echo "::error file=${in_file},title=Mismatch background gradient!::Mismatch background gradient from cloud world music! For more information how to follow the Switchball level creation for Neverball and Pennyball + Neverball WGCL, see: https://pennyball.stynegame.de/news and https://github.com/ersohnstyne/neverball-switchball-bundle-pack/blob/master/docs/Level%20Map.md"
         exit 1;
@@ -212,7 +216,7 @@ if (( ${#dirs[@]} > 0 )); then
         exit 1;
       fi
       if [[ $in_file_grad != *"back/lava-SB.png"* &&
-            $in_file_grad != *"back/lava-SB_night.png"* ]]; then
+            $in_file_grad != *"back/lava-SB_night.png"* && in_file_grad_skip -eq 0 ]]; then
         echo "${in_file}: error: Mismatch background gradient from lava world music!"
         echo "::error file=${in_file},title=Mismatch background gradient!::Mismatch background environment from lava world music! For more information how to follow the Switchball level creation for Neverball and Pennyball + Neverball WGCL, see: https://pennyball.stynegame.de/news and https://github.com/ersohnstyne/neverball-switchball-bundle-pack/blob/master/docs/Level%20Map.md"
         exit 1;
